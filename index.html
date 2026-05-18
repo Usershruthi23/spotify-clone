@@ -1,0 +1,377 @@
+# Complete `index.html` for Spotify Clone
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify — Music for Everyone</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- CSS File -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <i class="fab fa-spotify"></i>
+      </div>
+      <span class="logo-text">Spotify</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="home">
+        <span class="nav-icon"><i class="fas fa-home"></i></span>
+        <span class="nav-label">Home</span>
+      </a>
+
+      <a href="#" class="nav-item" data-section="search">
+        <span class="nav-icon"><i class="fas fa-search"></i></span>
+        <span class="nav-label">Search</span>
+      </a>
+
+      <a href="#" class="nav-item" data-section="library">
+        <span class="nav-icon"><i class="fas fa-book"></i></span>
+        <span class="nav-label">Your Library</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section">
+      <a href="#" class="nav-item playlist-action">
+        <span class="nav-icon create-icon"><i class="fas fa-plus"></i></span>
+        <span class="nav-label">Create Playlist</span>
+      </a>
+
+      <a href="#" class="nav-item liked-action">
+        <span class="nav-icon liked-icon"><i class="fas fa-heart"></i></span>
+        <span class="nav-label">Liked Songs</span>
+      </a>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-playlists">
+      <p class="playlist-item">Chill Vibes 🌊</p>
+      <p class="playlist-item">Late Night Drive 🌙</p>
+      <p class="playlist-item">Workout Energy ⚡</p>
+      <p class="playlist-item">Study Focus 📚</p>
+      <p class="playlist-item">Sunday Brunch ☕</p>
+      <p class="playlist-item">Road Trip Mix 🚗</p>
+      <p class="playlist-item">Deep House 🎛️</p>
+    </div>
+
+    <div class="sidebar-bottom">
+      <a href="#" class="install-app">
+        <i class="fas fa-arrow-down"></i>
+        <span>Install App</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper">
+
+    <!-- TOP NAVBAR -->
+    <header class="topnav" id="topnav">
+      <div class="topnav-left">
+
+        <!-- MOBILE MENU -->
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!-- NAVIGATION BUTTONS -->
+        <div class="nav-controls">
+          <button class="nav-btn" id="backBtn">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+
+          <button class="nav-btn" id="fwdBtn">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- SEARCH BAR -->
+        <div class="topnav-search">
+          <i class="fas fa-search search-icon-inp"></i>
+
+          <input
+            type="text"
+            id="topSearch"
+            placeholder="What do you want to listen to?"
+          />
+
+          <button class="clear-search" id="clearSearch">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT SECTION -->
+      <div class="topnav-right">
+        <button class="icon-btn bell-btn">
+          <i class="fas fa-bell"></i>
+          <span class="badge">3</span>
+        </button>
+
+        <div class="user-profile" id="userProfile">
+          <div class="avatar">
+            <img src="https://i.pravatar.cc/40?img=12" alt="User Avatar" />
+            <span class="online-dot"></span>
+          </div>
+
+          <span class="username">Alex Rivera</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent">
+
+      <!-- GREETING SECTION -->
+      <section class="greeting-section fade-in">
+        <div class="greeting-cards">
+
+          <div class="greeting-card" data-song="0">
+            <img src="https://picsum.photos/seed/sp1/80/80" alt="Liked Songs" />
+            <span>Liked Songs</span>
+            <button class="card-play-sm">
+              <i class="fas fa-play"></i>
+            </button>
+          </div>
+
+          <div class="greeting-card" data-song="1">
+            <img src="https://picsum.photos/seed/sp2/80/80" alt="Top Hits" />
+            <span>Top Hits 2025</span>
+            <button class="card-play-sm">
+              <i class="fas fa-play"></i>
+            </button>
+          </div>
+
+          <div class="greeting-card" data-song="2">
+            <img src="https://picsum.photos/seed/sp3/80/80" alt="Daily Mix" />
+            <span>Daily Mix 1</span>
+            <button class="card-play-sm">
+              <i class="fas fa-play"></i>
+            </button>
+          </div>
+
+          <div class="greeting-card" data-song="3">
+            <img src="https://picsum.photos/seed/sp4/80/80" alt="Chill Hits" />
+            <span>Chill Hits</span>
+            <button class="card-play-sm">
+              <i class="fas fa-play"></i>
+            </button>
+          </div>
+
+          <div class="greeting-card" data-song="4">
+            <img src="https://picsum.photos/seed/sp5/80/80" alt="RapCaviar" />
+            <span>RapCaviar</span>
+            <button class="card-play-sm">
+              <i class="fas fa-play"></i>
+            </button>
+          </div>
+
+          <div class="greeting-card" data-song="5">
+            <img src="https://picsum.photos/seed/sp6/80/80" alt="Pop Rising" />
+            <span>Pop Rising</span>
+            <button class="card-play-sm">
+              <i class="fas fa-play"></i>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- RECENTLY PLAYED -->
+      <section class="content-section fade-in" style="animation-delay:.1s">
+        <div class="section-header">
+          <h2>Recently Played</h2>
+          <a href="#" class="see-all">See all</a>
+        </div>
+
+        <div class="cards-grid" id="recentGrid">
+          <!-- JS Injected -->
+        </div>
+      </section>
+
+      <!-- TRENDING -->
+      <section class="content-section fade-in" style="animation-delay:.2s">
+        <div class="section-header">
+          <h2>Trending Now 🔥</h2>
+          <a href="#" class="see-all">See all</a>
+        </div>
+
+        <div class="cards-grid" id="trendingGrid"></div>
+      </section>
+
+      <!-- ARTISTS -->
+      <section class="content-section fade-in" style="animation-delay:.3s">
+        <div class="section-header">
+          <h2>Popular Artists 🎤</h2>
+          <a href="#" class="see-all">See all</a>
+        </div>
+
+        <div class="cards-grid artist-grid" id="artistGrid"></div>
+      </section>
+
+      <!-- MADE FOR YOU -->
+      <section class="content-section fade-in" style="animation-delay:.4s">
+        <div class="section-header">
+          <h2>Made For You ✨</h2>
+          <a href="#" class="see-all">See all</a>
+        </div>
+
+        <div class="cards-grid" id="madeForYouGrid"></div>
+      </section>
+
+      <!-- CHARTS -->
+      <section class="content-section charts-section fade-in" style="animation-delay:.5s">
+        <div class="section-header">
+          <h2>Charts 📈</h2>
+          <a href="#" class="see-all">See all</a>
+        </div>
+
+        <div class="charts-list" id="chartsList"></div>
+      </section>
+
+      <!-- FEATURED PLAYLISTS -->
+      <section class="content-section fade-in" style="animation-delay:.6s">
+        <div class="section-header">
+          <h2>Featured Playlists 🎵</h2>
+          <a href="#" class="see-all">See all</a>
+        </div>
+
+        <div class="cards-grid" id="featuredGrid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MUSIC PLAYER -->
+  <footer class="player" id="player">
+
+    <!-- LEFT -->
+    <div class="player-song">
+      <div class="player-thumb">
+        <img
+          src="https://picsum.photos/seed/playerimg/56/56"
+          alt="Now Playing"
+          id="playerThumb"
+        />
+        <div class="thumb-glow"></div>
+      </div>
+
+      <div class="player-info">
+        <p class="player-title" id="playerTitle">Blinding Lights</p>
+        <p class="player-artist" id="playerArtist">The Weeknd</p>
+      </div>
+
+      <button class="like-btn" id="likeBtn">
+        <i class="fas fa-heart"></i>
+      </button>
+    </div>
+
+    <!-- CENTER -->
+    <div class="player-controls">
+
+      <div class="control-btns">
+        <button class="ctrl-btn shuffle-btn" id="shuffleBtn">
+          <i class="fas fa-random"></i>
+        </button>
+
+        <button class="ctrl-btn prev-btn" id="prevBtn">
+          <i class="fas fa-step-backward"></i>
+        </button>
+
+        <button class="ctrl-btn play-btn" id="playBtn">
+          <i class="fas fa-play" id="playIcon"></i>
+        </button>
+
+        <button class="ctrl-btn next-btn" id="nextBtn">
+          <i class="fas fa-step-forward"></i>
+        </button>
+
+        <button class="ctrl-btn repeat-btn" id="repeatBtn">
+          <i class="fas fa-redo"></i>
+        </button>
+      </div>
+
+      <!-- PROGRESS -->
+      <div class="progress-container">
+        <span class="time" id="currentTime">1:24</span>
+
+        <div class="progress-bar" id="progressBar">
+          <div class="progress-fill" id="progressFill" style="width:32%">
+            <div class="progress-thumb"></div>
+          </div>
+        </div>
+
+        <span class="time" id="totalTime">3:55</span>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="player-extra">
+
+      <div class="equalizer" id="equalizer">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <button class="icon-btn">
+        <i class="fas fa-list"></i>
+      </button>
+
+      <button class="icon-btn">
+        <i class="fas fa-laptop"></i>
+      </button>
+
+      <!-- VOLUME -->
+      <div class="volume-control">
+        <button class="icon-btn vol-icon" id="volIcon">
+          <i class="fas fa-volume-up" id="volIconI"></i>
+        </button>
+
+        <div class="volume-bar" id="volumeBar">
+          <div class="volume-fill" id="volumeFill" style="width:70%">
+            <div class="volume-thumb"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="icon-btn fullscreen-btn">
+        <i class="fas fa-expand"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- AUDIO PLAYER -->
+  <audio id="audioPlayer"></audio>
+
+  <!-- JS FILE -->
+  <script src="script.js"></script>
+
+</body>
+</html>
